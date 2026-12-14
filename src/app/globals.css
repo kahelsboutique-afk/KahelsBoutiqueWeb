@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-cream: #F4E9DF;
+  --color-ivory: #FBF7F3;
+  --color-hero-champagne: #E8E0C7;
+  --color-blush: #D9B7A5;
+  --color-kahel: #A85D32;
+  --color-kahel-dark: #8C4B26;
+  --color-espresso: #49352D;
+  --color-espresso-deep: #362620;
+  --color-white: #FFFFFF;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--color-cream);
+  --color-ivory: var(--color-ivory);
+  --color-hero-champagne: var(--color-hero-champagne);
+  --color-blush: var(--color-blush);
+  --color-kahel: var(--color-kahel);
+  --color-kahel-dark: var(--color-kahel-dark);
+  --color-espresso: var(--color-espresso);
+  --color-espresso-deep: var(--color-espresso-deep);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+/* Subtle editorial entrance & scroll reveal utilities (GPU-composited only) */
+.reveal-up-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal-up-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-headline-hidden {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal-headline-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 860ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 860ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-button-hidden {
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+}
+
+.reveal-button-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-image-hidden {
+  opacity: 0;
+  transform: scale(1.045);
+}
+
+.reveal-image-visible {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: heroFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-animate-delay-1 {
+  animation: heroFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both;
+}
+
+.hero-animate-delay-2 {
+  animation: heroFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-up-hidden,
+  .reveal-up-visible,
+  .reveal-headline-hidden,
+  .reveal-headline-visible,
+  .reveal-button-hidden,
+  .reveal-button-visible,
+  .reveal-image-hidden,
+  .reveal-image-visible,
+  .hero-animate,
+  .hero-animate-delay-1,
+  .hero-animate-delay-2 {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
