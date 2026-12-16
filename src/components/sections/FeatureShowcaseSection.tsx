@@ -93,63 +93,65 @@ export function FeatureShowcaseSection() {
           <div
             className={`mt-10 sm:mt-14 mx-auto max-w-6xl rounded-2xl overflow-hidden text-cream border shadow-xl transition-colors duration-700 ease-out motion-reduce:transition-none ${activeTheme.cardBg} ${activeTheme.cardBorder}`}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-stretch">
               {/* Visual Stage: Top on Mobile/Tablet, Right on Desktop */}
-              <div
-                className={`lg:col-span-6 lg:order-2 relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[540px] xl:min-h-[580px] overflow-hidden transition-colors duration-700 ease-out motion-reduce:transition-none ${activeTheme.cardBg}`}
-              >
-                {DRESS_FEATURE_SHOWCASE.map((item, idx) => {
-                  const isCurrent = idx === activeIndex;
-
-                  return (
-                    <div
-                      key={item.id}
-                      aria-hidden={!isCurrent}
-                      className={`absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${
-                        isCurrent
-                          ? "opacity-100 scale-100 z-10"
-                          : "opacity-0 scale-[1.03] z-0 pointer-events-none"
-                      }`}
-                    >
-                      <Image
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        fill
-                        loading="eager"
-                        quality={85}
-                        sizes="(max-width: 1023px) 100vw, 50vw"
-                        className={`object-cover ${item.image.objectPosition ?? "object-center"}`}
-                      />
-                    </div>
-                  );
-                })}
-
-                {/* Cross-fading left & bottom feather gradients so theme transitions smoothly */}
-                {THEME_KEYS.map((themeKey) => {
-                  const isCurrentTheme = activeFeature.theme === themeKey;
-                  const styles = FEATURE_THEMES[themeKey];
-
-                  return (
-                    <div key={themeKey} aria-hidden="true">
-                      <div
-                        className={`pointer-events-none absolute inset-x-0 bottom-0 h-24 lg:hidden z-20 transition-opacity duration-700 ease-out motion-reduce:transition-none ${styles.featherMobile} ${
-                          isCurrentTheme ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                      <div
-                        className={`pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-32 xl:w-40 z-20 transition-opacity duration-700 ease-out motion-reduce:transition-none ${styles.featherDesktop} ${
-                          isCurrentTheme ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                    </div>
-                  );
-                })}
-
+              <div className="lg:col-span-6 lg:order-2 w-full lg:flex">
                 <div
-                  className={`absolute bottom-4 right-4 sm:bottom-5 sm:right-5 z-20 backdrop-blur-xs border px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-cream/95 transition-colors duration-700 ease-out motion-reduce:transition-none ${activeTheme.badgeBg}`}
+                  className={`relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[540px] xl:min-h-[580px] overflow-hidden transition-colors duration-700 ease-out motion-reduce:transition-none ${activeTheme.cardBg}`}
                 >
-                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                  {String(total).padStart(2, "0")} · Sample Feature
+                  {DRESS_FEATURE_SHOWCASE.map((item, idx) => {
+                    const isCurrent = idx === activeIndex;
+
+                    return (
+                      <div
+                        key={item.id}
+                        aria-hidden={!isCurrent}
+                        className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
+                          isCurrent
+                            ? "opacity-100 scale-100 z-10"
+                            : "opacity-0 scale-[1.03] z-0 pointer-events-none"
+                        }`}
+                      >
+                        <Image
+                          src={item.image.src}
+                          alt={item.image.alt}
+                          fill
+                          loading={idx === 0 || isCurrent ? "eager" : "lazy"}
+                          quality={85}
+                          sizes="(max-width: 1023px) 100vw, 50vw"
+                          className={`object-cover ${item.image.objectPosition ?? "object-center"}`}
+                        />
+                      </div>
+                    );
+                  })}
+
+                  {/* Cross-fading left & bottom feather gradients so theme transitions smoothly */}
+                  {THEME_KEYS.map((themeKey) => {
+                    const isCurrentTheme = activeFeature.theme === themeKey;
+                    const styles = FEATURE_THEMES[themeKey];
+
+                    return (
+                      <div key={themeKey} aria-hidden="true">
+                        <div
+                          className={`pointer-events-none absolute inset-x-0 bottom-0 h-24 lg:hidden z-20 transition-opacity duration-700 ease-out motion-reduce:transition-none ${styles.featherMobile} ${
+                            isCurrentTheme ? "opacity-100" : "opacity-0"
+                          }`}
+                        />
+                        <div
+                          className={`pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-32 xl:w-40 z-20 transition-opacity duration-700 ease-out motion-reduce:transition-none ${styles.featherDesktop} ${
+                            isCurrentTheme ? "opacity-100" : "opacity-0"
+                          }`}
+                        />
+                      </div>
+                    );
+                  })}
+
+                  <div
+                    className={`absolute bottom-4 right-4 sm:bottom-5 sm:right-5 z-20 backdrop-blur-xs border px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-cream/95 transition-colors duration-700 ease-out motion-reduce:transition-none ${activeTheme.badgeBg}`}
+                  >
+                    {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                    {String(total).padStart(2, "0")} · Sample Feature
+                  </div>
                 </div>
               </div>
 
