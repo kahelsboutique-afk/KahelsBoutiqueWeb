@@ -66,7 +66,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Shop Link", kind: "shop-links" },
   { label: "Kids' Gowns", href: "#collections", kind: "anchor" },
   { label: "Filipiniana", href: "#filipiniana-heritage", kind: "anchor" },
-  { label: "Special Occasions", href: "#campaign", kind: "anchor" },
+  { label: "Special Occasions", href: "#collection-special-occasion", kind: "anchor" },
   { label: "About Us", href: "#brand-story", kind: "anchor" },
   { label: "Contact", href: "#footer", kind: "anchor" },
 ];

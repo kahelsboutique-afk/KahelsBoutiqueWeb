@@ -5,7 +5,6 @@ import { BestSellersSection } from "@/components/sections/BestSellersSection";
 import { BrandStorySection } from "@/components/sections/BrandStorySection";
 import { CraftsmanshipSection } from "@/components/sections/CraftsmanshipSection";
 import { FeatureShowcaseSection } from "@/components/sections/FeatureShowcaseSection";
-import { FeaturedCampaign } from "@/components/sections/FeaturedCampaign";
 import { FeaturedCollections } from "@/components/sections/FeaturedCollections";
 import { FilipinianaFeatureSection } from "@/components/sections/FilipinianaFeatureSection";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -27,7 +26,6 @@ export default function HomePage() {
         <HeroSection />
         <FeatureShowcaseSection />
         <FeaturedCollections />
-        <FeaturedCampaign />
         <FilipinianaFeatureSection />
         <CraftsmanshipSection />
         <BestSellersSection />
